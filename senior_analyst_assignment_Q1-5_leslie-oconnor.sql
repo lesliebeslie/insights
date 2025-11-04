@@ -55,7 +55,7 @@
 	  else p.device_class
 	end as device_class,
 	count(unique_pageview_id) pv_count
-	from `leafy-tuner-472317-d3.senior_analyst_case_study.pageview` p
+	from pageview p
 	group by 1,2
 	),
 
@@ -68,8 +68,8 @@
 		  else p.device_class
 		end as device_class,
 		avg(session_engagement_second) avg_engagement_second
-		from `leafy-tuner-472317-d3.senior_analyst_case_study.session` s
-	  join `leafy-tuner-472317-d3.senior_analyst_case_study.pageview` p
+		from session s
+	  join pageview p
 	  on s.understood_id=p.understood_id
 		group by 1,2
 	)
@@ -109,8 +109,8 @@
 	p.understood_id,
 	s.channel_category,
 	count(unique_pageview_id) pv_count
-	from `leafy-tuner-472317-d3.senior_analyst_case_study.pageview` p
-	join `leafy-tuner-472317-d3.senior_analyst_case_study.session` s
+	from pageview p
+	join session s
 	on p.understood_id=s.understood_id
 	group by 1,2
 	),
@@ -121,7 +121,7 @@
 		s.understood_id,
 		s.channel_category,
 		avg(session_engagement_second) avg_engagement_second
-		from `leafy-tuner-472317-d3.senior_analyst_case_study.session` s
+		from session s
 		group by 1,2
 	)
 
@@ -215,8 +215,8 @@
 	  s.page_path_slug_initial,
 	  p.site_section,
 	  count(p.unique_pageview_id) pv_count
-	  from `leafy-tuner-472317-d3.senior_analyst_case_study.pageview` p
-	  join `leafy-tuner-472317-d3.senior_analyst_case_study.session` s
+	  from pageview p
+	  join session s
 	  on p.session_id = s.session_id
 	  where site_section != '404' #cleanup
 	  and page_path_slug_initial is not null #cleanup
@@ -230,8 +230,8 @@
 	  s.session_id,
 	  case when s.is_user_initial_session=true then 'new' else 'return' end as is_user_initial_session,
 	  p.engagement_y_percentage_scrolled
-	  from `leafy-tuner-472317-d3.senior_analyst_case_study.pageview` p
-	  join `leafy-tuner-472317-d3.senior_analyst_case_study.session` s
+	  from pageview p
+	  join session s
 	  on s.session_id = p.session_id
 	  join top_5_pvs t
 	  on s.page_path_slug_initial = t.page_path_slug_initial 
@@ -258,8 +258,8 @@
 	  case when session.is_user_initial_session=true then 'new' else 'return' end as is_user_initial_session,
 	  count(distinct session.session_id) session_count,
 	  avg(engagement_y_percentage_scrolled) avg_scroll
-	  from `leafy-tuner-472317-d3.senior_analyst_case_study.session` session
-	  join `leafy-tuner-472317-d3.senior_analyst_case_study.pageview` pageview
+	  from session 
+	  join pageview 
 	  on session.session_id=pageview.session_id
 	  where pageview.site_section = 'articles'
 	  group by 1
@@ -268,8 +268,8 @@
 	all_total_sessions as (
 	  select
 	  count(distinct session.session_id) total_session_count
-	  from `leafy-tuner-472317-d3.senior_analyst_case_study.session` session
-	  join `leafy-tuner-472317-d3.senior_analyst_case_study.pageview` pageview
+	  from session 
+	  join pageview 
 	  on session.session_id=pageview.session_id
 	  where pageview.site_section = 'articles'
 	)
